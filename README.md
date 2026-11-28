@@ -47,11 +47,19 @@ with OwonSPE6053("COM12") as supply:
 # Leaving the block turns the output off and returns the unit to local mode.
 ```
 
-The constructor requires a port. Use `find_port()` to auto-detect an OWON SPE,
-or pass a port explicitly. The CLI auto-detects.
+The constructor requires a port; it does not auto-detect. Use `find_port()` or
+pass a port explicitly:
 
-In CV mode the load determines the current. If the load draws more than the
-current limit, the supply enters CC and the voltage falls.
+```python
+from owon_oel1530 import OwonOEL1530, find_port
+
+port = find_port()                 # OWON OEL1530 by *IDN?
+with OwonOEL1530(port) as load:
+    ...
+```
+
+`find_port()` scans CH340 ports, queries `*IDN?`, and accepts only
+`OWON,OEL1530`. Pass the port explicitly if multiple OEL1530 units are attached.
 
 ## Command line examples
 
