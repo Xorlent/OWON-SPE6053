@@ -49,7 +49,12 @@ class Measurement:
 
 
 def find_port() -> str | None:
-    """Find an OWON SPE supply by querying CH340 serial ports."""
+    """Find an OWON SPE6053 by querying CH340 serial ports.
+
+    Other SPE models use different voltage/current ranges. Only a port whose
+    ``*IDN?`` reply starts with ``OWON,SPE6053`` is returned; pass an explicit
+    port for another model.
+    """
     for port in list_ports.comports():
         text = f"{port.device} {port.description} {port.manufacturer or ''}".upper()
         if port.vid != 0x1A86 and "CH340" not in text and "OWON" not in text:
@@ -60,7 +65,7 @@ def find_port() -> str | None:
                 link.write(b"*IDN?\n")
                 time.sleep(0.25)
                 reply = link.read_all().decode(errors="replace").strip()
-            if reply.upper().startswith("OWON,SPE"):
+            if reply.upper().startswith("OWON,SPE6053"):
                 return port.device
         except Exception:
             continue
