@@ -55,7 +55,7 @@ pass a port explicitly:
 ```python
 from owon_spe6053 import OwonSPE6053, find_port
 
-port = find_port()                 # OWON OEL1530 by *IDN?
+port = find_port()                 # OWON SPE6053 by *IDN?
 with  OwonSPE6053(port) as supply:
     ...
 ```
