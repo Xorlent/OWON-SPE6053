@@ -11,7 +11,7 @@ A small Python driver, command-line interface, and health check for the
 - No dependencies beyond `pyserial`
 
 The command set is probably shared with other single-output SPE models, but only
-the SPE6053 was tested. The firmware quirks in section 4 are specific to the
+the SPE6053 was tested. The firmware quirks in section 4 may be specific to the
 tested firmware.
 
 ## Files
