@@ -41,7 +41,7 @@ from owon_spe6053 import OwonSPE6053
 
 with OwonSPE6053("COM12") as supply:
     supply.remote()
-    print(supply.idn())           # OWON,SPE6053,25520809,FV:V5.4.0
+    print(supply.idn())           # OWON,SPE6053,12345678,FV:V5.4.0
     supply.set_voltage(5.0)
     supply.set_current(1.0)       # current limit, not a forced current
     supply.output_on()
