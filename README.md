@@ -10,7 +10,9 @@ A small Python driver, command-line interface, and health check for the
 - Remote/local control
 - No dependencies beyond `pyserial`
 
-The firmware quirks in section 4 may be specific to the tested firmware.
+The command set is probably shared with other single-output SPE models, but only
+the SPE6053 was tested. The firmware quirks in section 4 are specific to the
+tested firmware.
 
 ## Files
 
@@ -47,19 +49,11 @@ with OwonSPE6053("COM12") as supply:
 # Leaving the block turns the output off and returns the unit to local mode.
 ```
 
-The constructor requires a port; it does not auto-detect. Use `find_port()` or
-pass a port explicitly:
+The constructor requires a port. Use `find_port()` to auto-detect an OWON SPE,
+or pass a port explicitly. The CLI auto-detects.
 
-```python
-from owon_oel1530 import OwonOEL1530, find_port
-
-port = find_port()                 # OWON OEL1530 by *IDN?
-with OwonOEL1530(port) as load:
-    ...
-```
-
-`find_port()` scans CH340 ports, queries `*IDN?`, and accepts only
-`OWON,OEL1530`. Pass the port explicitly if multiple OEL1530 units are attached.
+In CV mode the load determines the current. If the load draws more than the
+current limit, the supply enters CC and the voltage falls.
 
 ## Command line examples
 
