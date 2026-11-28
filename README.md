@@ -2,7 +2,7 @@
 
 A small Python driver, command-line interface, and health check for the
 **OWON SPE6053** single-channel programmable DC power supply
-(0-60 V, 0-5 A, 300 W).
+(0-60 V / 0-5 A / 300 W).
 
 - SCPI over the CH340 USB-serial port, 115200 8N1
 - Voltage/current setpoints, OVP/OCP thresholds
@@ -49,7 +49,7 @@ with OwonSPE6053("COM12") as supply:
 # Leaving the block turns the output off and returns the unit to local mode.
 ```
 
-The constructor requires a port. Use `find_port()` to auto-detect an OWON SPE,
+The constructor requires a port. Use `find_port()` to auto-detect an OWON SPE6053,
 or pass a port explicitly. The CLI auto-detects.
 
 In CV mode the load determines the current. If the load draws more than the
